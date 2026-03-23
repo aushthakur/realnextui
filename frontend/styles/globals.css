@@ -1,0 +1,143 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  * {
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+  }
+
+  h1 {
+    @apply font-semibold;
+  }
+
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-medium;
+  }
+
+  p,
+  span,
+  div,
+  label,
+  input,
+  textarea {
+    @apply font-normal;
+  }
+
+  .card-title {
+    @apply font-medium;
+  }
+
+  .metric-value {
+    @apply font-medium;
+  }
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom base styles */
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: 'Poppins', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/20 rounded-full hover:bg-muted-foreground/40 transition-colors;
+  }
+}
+
+/* Custom color variables - RealNext Professional White Theme */
+:root {
+  /* Background: Subtle Neutral */
+  --background: 210 20% 98%;
+  --foreground: 220 20% 15%;
+
+  /* Card Surface */
+  --card: 0 0% 100%;
+  --card-foreground: 220 20% 15%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 220 20% 15%;
+
+  /* Primary: Enterprise Slate Blue */
+  --primary: 221 39% 11%;
+  --primary-foreground: 210 20% 98%;
+
+  /* Secondary: Neutral Gray */
+  --secondary: 215 16% 47%;
+  --secondary-foreground: 210 20% 98%;
+
+  /* Muted */
+  --muted: 210 20% 96%;
+  --muted-foreground: 215 16% 47%;
+
+  /* Accent: Small Orange Indicators */
+  --accent: 24 95% 53%;
+  --accent-foreground: 0 0% 100%;
+
+  /* Destructive */
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 210 20% 98%;
+
+  /* Border */
+  --border: 214 32% 91%;
+  --input: 214 32% 91%;
+  --ring: 221 39% 11%;
+
+  --radius: 0.5rem;
+
+  /* Charts */
+  --chart-1: 221 39% 11%;
+  --chart-2: 215 16% 47%;
+  --chart-3: 24 95% 53%;
+  --chart-4: 142 71% 45%;
+  --chart-5: 0 84% 60%;
+}
+
+/* Dark Mode variables removed - focusing on White SaaS Theme */
+
+@layer components {
+
+  /* Button overrides for Antigravity */
+  .btn {
+    @apply inline-flex items-center justify-center rounded-lg text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none ring-offset-background;
+  }
+
+  /* Antigravity Primary Button: Professional Blue, White text */
+  .btn-primary {
+    @apply bg-primary text-white hover:bg-blue-600 shadow-md active:scale-95 transition-all;
+  }
+
+  .form-group {
+    @apply space-y-2;
+  }
+
+  .glass-header {
+    @apply bg-white/80 backdrop-blur-md border-b border-slate-100;
+  }
+}

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>High-Density Sales Lead Dashboard v1</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f49d25",
+                        "background-light": "#f8f7f5",
+                        "background-dark": "#221a10",
+                        "card-dark": "#2e2419", 
+                        "border-dark": "#493922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "sans": ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display antialiased overflow-hidden">
+<div class="flex h-screen w-full">
+<!-- Sidebar -->
+<div class="hidden md:flex flex-col w-64 bg-background-dark border-r border-border-dark h-full shrink-0">
+<div class="p-6 flex items-center gap-3">
+<div class="h-8 w-8 rounded-lg bg-primary flex items-center justify-center text-background-dark font-black text-xl">
+                    L
+                </div>
+<h1 class="text-white font-bold text-lg tracking-tight">LeadSync</h1>
+</div>
+<div class="flex flex-col flex-1 gap-1 px-4 py-2">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-[#493922] text-white" href="#">
+<span class="material-symbols-outlined text-primary">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-[#2e2419] hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-sm font-medium">Leads</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-[#2e2419] hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">campaign</span>
+<span class="text-sm font-medium">Campaigns</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-[#2e2419] hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="text-sm font-medium">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-[#2e2419] hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</div>
+<div class="p-4 border-t border-border-dark mt-auto">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-slate-700 bg-cover bg-center" data-alt="Profile picture of a sales manager" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAV7C5LB4-NdQdZxSmOemjrEcWR-DNwZsb-LVkYs2GE4TgoiAQFe-nRwr_ix7i6Rohi0oqcVD1hZdW_hP8d62OBDofZhe3ZKp6NgxGyAC_IZfyuH-Dzlw-1si5j6eXWOiu_73W5xjWjCLWeiooidi2tlrLiuqrzE1PATIPJQr3WaiIGhTDzQrhuA8Rcryte58-V4vbchSfRsqqZJ_hjZzQXyafgrQj9Ic8Gd_gsCg5-sBkZD5ERbD9OBYw68_SShE92AwaUBmpW8Ro');"></div>
+<div class="flex flex-col">
+<span class="text-sm font-medium text-white">Alex Morgan</span>
+<span class="text-xs text-slate-400">Sales Manager</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col h-full overflow-hidden">
+<!-- Header -->
+<header class="h-16 border-b border-border-dark bg-background-dark/50 backdrop-blur-md px-6 flex items-center justify-between shrink-0">
+<h2 class="text-xl font-bold text-white tracking-tight">Sales Overview</h2>
+<div class="flex items-center gap-4">
+<div class="flex items-center bg-card-dark rounded-lg px-3 py-1.5 border border-border-dark">
+<span class="material-symbols-outlined text-slate-400 text-[20px] mr-2">calendar_today</span>
+<span class="text-sm font-medium text-slate-200">Last 30 Days</span>
+<span class="material-symbols-outlined text-slate-400 text-[20px] ml-2">arrow_drop_down</span>
+</div>
+<button class="relative p-2 text-slate-400 hover:text-white transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-primary"></span>
+</button>
+</div>
+</header>
+<!-- Dashboard Content Scrollable -->
+<main class="flex-1 overflow-y-auto p-6 scrollbar-hide">
+<div class="max-w-[1400px] mx-auto flex flex-col gap-6">
+<!-- KPI Summary Row -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- KPI Card 1 -->
+<div class="bg-card-dark border border-border-dark rounded-xl p-5 flex flex-col gap-2 relative overflow-hidden group hover:border-primary/30 transition-colors">
+<div class="flex justify-between items-start">
+<p class="text-sm font-medium text-slate-400">Total Leads</p>
+<span class="bg-emerald-500/10 text-emerald-500 text-xs font-bold px-2 py-0.5 rounded-full">+12%</span>
+</div>
+<div class="flex items-end gap-2 mt-1">
+<h3 class="text-3xl font-bold text-white tracking-tight">1,240</h3>
+</div>
+<!-- Decorative sparkline -->
+<div class="absolute bottom-0 left-0 right-0 h-8 opacity-20 translate-y-2 group-hover:translate-y-1 transition-transform">
+<svg class="w-full h-full stroke-primary fill-none stroke-2" preserveaspectratio="none" viewbox="0 0 100 25">
+<path d="M0 20 C 10 20, 15 5, 25 10 C 35 15, 45 20, 55 10 C 65 0, 75 15, 85 10 C 95 5, 100 15, 100 15" vector-effect="non-scaling-stroke"></path>
+</svg>
+</div>
+</div>
+<!-- KPI Card 2 -->
+<div class="bg-card-dark border border-border-dark rounded-xl p-5 flex flex-col gap-2 relative overflow-hidden group hover:border-primary/30 transition-colors">
+<div class="flex justify-between items-start">
+<p class="text-sm font-medium text-slate-400">Active Campaigns</p>
+<span class="bg-emerald-500/10 text-emerald-500 text-xs font-bold px-2 py-0.5 rounded-full">+2%</span>
+</div>
+<div class="flex items-end gap-2 mt-1">
+<h3 class="text-3xl font-bold text-white tracking-tight">8</h3>
+</div>
+<!-- Decorative sparkline -->
+<div class="absolute bottom-0 left-0 right-0 h-8 opacity-20 translate-y-2 group-hover:translate-y-1 transition-transform">
+<svg class="w-full h-full stroke-blue-500 fill-none stroke-2" preserveaspectratio="none" viewbox="0 0 100 25">
+<path d="M0 15 C 20 15, 30 15, 40 10 C 50 5, 60 5, 70 15 C 80 25, 90 20, 100 15" vector-effect="non-scaling-stroke"></path>
+</svg>
+</div>
+</div>
+<!-- KPI Card 3 -->
+<div class="bg-card-dark border border-border-dark rounded-xl p-5 flex flex-col gap-2 relative overflow-hidden group hover:border-primary/30 transition-colors">
+<div class="flex justify-between items-start">
+<p class="text-sm font-medium text-slate-400">Conversion Rate</p>
+<span class="bg-red-500/10 text-red-500 text-xs font-bold px-2 py-0.5 rounded-full">-0.5%</span>
+</div>
+<div class="flex items-end gap-2 mt-1">
+<h3 class="text-3xl font-bold text-white tracking-tight">3.2%</h3>
+</div>
+<!-- Decorative sparkline -->
+<div class="absolute bottom-0 left-0 right-0 h-8 opacity-20 translate-y-2 group-hover:translate-y-1 transition-transform">
+<svg class="w-full h-full stroke-red-500 fill-none stroke-2" preserveaspectratio="none" viewbox="0 0 100 25">
+<path d="M0 10 C 10 5, 20 15, 30 20 C 40 25, 50 20, 60 15 C 70 10, 80 20, 100 25" vector-effect="non-scaling-stroke"></path>
+</svg>
+</div>
+</div>
+<!-- KPI Card 4 -->
+<div class="bg-card-dark border border-border-dark rounded-xl p-5 flex flex-col gap-2 relative overflow-hidden group hover:border-primary/30 transition-colors">
+<div class="flex justify-between items-start">
+<p class="text-sm font-medium text-slate-400">Pending Follow-ups</p>
+<span class="bg-emerald-500/10 text-emerald-500 text-xs font-bold px-2 py-0.5 rounded-full">+4%</span>
+</div>
+<div class="flex items-end gap-2 mt-1">
+<h3 class="text-3xl font-bold text-white tracking-tight">14</h3>
+</div>
+<!-- Decorative sparkline -->
+<div class="absolute bottom-0 left-0 right-0 h-8 opacity-20 translate-y-2 group-hover:translate-y-1 transition-transform">
+<svg class="w-full h-full stroke-primary fill-none stroke-2" preserveaspectratio="none" viewbox="0 0 100 25">
+<path d="M0 25 L 20 20 L 40 20 L 60 10 L 80 5 L 100 0" vector-effect="non-scaling-stroke"></path>
+</svg>
+</div>
+</div>
+</div>
+<!-- Middle Section Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Main Panel (Pipeline & Charts) -->
+<div class="lg:col-span-9 flex flex-col gap-6">
+<!-- Lead Pipeline -->
+<div class="bg-card-dark border border-border-dark rounded-xl p-6">
+<div class="flex justify-between items-center mb-5">
+<h3 class="text-white font-semibold text-lg">Lead Pipeline</h3>
+<button class="text-primary text-sm font-medium hover:underline">View Details</button>
+</div>
+<div class="relative pt-6 pb-2">
+<div class="absolute top-0 left-0 w-full h-2 bg-background-dark rounded-full overflow-hidden mt-2">
+<div class="h-full bg-gradient-to-r from-primary/60 to-primary w-[65%] rounded-full"></div>
+</div>
+<div class="flex justify-between relative">
+<!-- Stage 1 -->
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="w-4 h-4 rounded-full bg-primary border-4 border-card-dark relative z-10 -mt-3 shadow-[0_0_0_2px_#f49d25]"></div>
+<div class="text-center">
+<p class="text-xs font-semibold text-white uppercase tracking-wider">New</p>
+<p class="text-sm font-bold text-slate-400 mt-0.5">342</p>
+</div>
+</div>
+<!-- Stage 2 -->
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="w-4 h-4 rounded-full bg-primary border-4 border-card-dark relative z-10 -mt-3 shadow-[0_0_0_2px_#f49d25]"></div>
+<div class="text-center">
+<p class="text-xs font-semibold text-white uppercase tracking-wider">Contacted</p>
+<p class="text-sm font-bold text-slate-400 mt-0.5">215</p>
+</div>
+</div>
+<!-- Stage 3 -->
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="w-4 h-4 rounded-full bg-primary border-4 border-card-dark relative z-10 -mt-3 shadow-[0_0_0_2px_#f49d25]"></div>
+<div class="text-center">
+<p class="text-xs font-semibold text-white uppercase tracking-wider">Qualified</p>
+<p class="text-sm font-bold text-slate-400 mt-0.5">180</p>
+</div>
+</div>
+<!-- Stage 4 -->
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="w-4 h-4 rounded-full bg-background-dark border-4 border-slate-600 relative z-10 -mt-3"></div>
+<div class="text-center">
+<p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Proposal</p>
+<p class="text-sm font-bold text-slate-600 mt-0.5">94</p>
+</div>
+</div>
+<!-- Stage 5 -->
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="w-4 h-4 rounded-full bg-background-dark border-4 border-slate-600 relative z-10 -mt-3"></div>
+<div class="text-center">
+<p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Closed</p>
+<p class="text-sm font-bold text-slate-600 mt-0.5">58</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Charts Row -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Bar Chart -->
+<div class="bg-card-dark border border-border-dark rounded-xl p-6 flex flex-col h-80">
+<h3 class="text-white font-semibold text-lg mb-6">Lead Source Distribution</h3>
+<div class="flex-1 flex items-end justify-between gap-4 px-2">
+<!-- Bar 1 -->
+<div class="flex flex-col items-center gap-2 w-full group">
+<div class="w-full bg-background-dark rounded-t-sm relative h-40">
+<div class="absolute bottom-0 left-0 right-0 bg-blue-500 rounded-t-sm h-[85%] group-hover:bg-blue-400 transition-colors"></div>
+</div>
+<span class="text-xs text-slate-400 font-medium">LinkedIn</span>
+</div>
+<!-- Bar 2 -->
+<div class="flex flex-col items-center gap-2 w-full group">
+<div class="w-full bg-background-dark rounded-t-sm relative h-40">
+<div class="absolute bottom-0 left-0 right-0 bg-emerald-500 rounded-t-sm h-[65%] group-hover:bg-emerald-400 transition-colors"></div>
+</div>
+<span class="text-xs text-slate-400 font-medium">Email</span>
+</div>
+<!-- Bar 3 -->
+<div class="flex flex-col items-center gap-2 w-full group">
+<div class="w-full bg-background-dark rounded-t-sm relative h-40">
+<div class="absolute bottom-0 left-0 right-0 bg-primary rounded-t-sm h-[45%] group-hover:bg-[#ffb045] transition-colors"></div>
+</div>
+<span class="text-xs text-slate-400 font-medium">Referral</span>
+</div>
+<!-- Bar 4 -->
+<div class="flex flex-col items-center gap-2 w-full group">
+<div class="w-full bg-background-dark rounded-t-sm relative h-40">
+<div class="absolute bottom-0 left-0 right-0 bg-purple-500 rounded-t-sm h-[30%] group-hover:bg-purple-400 transition-colors"></div>
+</div>
+<span class="text-xs text-slate-400 font-medium">Ads</span>
+</div>
+</div>
+</div>
+<!-- Line Chart -->
+<div class="bg-card-dark border border-border-dark rounded-xl p-6 flex flex-col h-80 relative overflow-hidden">
+<div class="flex justify-between items-start mb-4 z-10">
+<h3 class="text-white font-semibold text-lg">Daily Lead Intake</h3>
+<div class="flex gap-2">
+<span class="w-3 h-3 rounded-full bg-primary mt-1.5"></span>
+<span class="text-xs text-slate-400">Current Week</span>
+</div>
+</div>
+<!-- CSS Line Graph visualization -->
+<div class="flex-1 relative mt-4">
+<!-- Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between text-xs text-slate-600 pointer-events-none">
+<div class="border-b border-white/5 w-full h-0"></div>
+<div class="border-b border-white/5 w-full h-0"></div>
+<div class="border-b border-white/5 w-full h-0"></div>
+<div class="border-b border-white/5 w-full h-0"></div>
+</div>
+<!-- The Chart -->
+<div class="absolute inset-0 flex items-end justify-between px-2 pt-4">
+<!-- SVG Line -->
+<svg class="absolute inset-0 w-full h-full overflow-visible" preserveaspectratio="none">
+<path d="M0 80 Q 50 100, 100 60 T 200 70 T 300 30 T 400 50 T 500 10" fill="none" stroke="#f49d25" stroke-width="3" vector-effect="non-scaling-stroke"></path>
+<!-- Gradient area below line -->
+<path d="M0 80 Q 50 100, 100 60 T 200 70 T 300 30 T 400 50 T 500 10 V 150 H 0 Z" fill="url(#gradient)" opacity="0.2" stroke="none" vector-effect="non-scaling-stroke"></path>
+<defs>
+<lineargradient id="gradient" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:#f49d25;stop-opacity:1"></stop>
+<stop offset="100%" style="stop-color:#f49d25;stop-opacity:0"></stop>
+</lineargradient>
+</defs>
+</svg>
+<!-- Data Points on X axis -->
+<div class="w-full flex justify-between text-xs text-slate-500 pt-2 absolute bottom-[-24px]">
+<span>Mon</span>
+<span>Tue</span>
+<span>Wed</span>
+<span>Thu</span>
+<span>Fri</span>
+<span>Sat</span>
+<span>Sun</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Panel (Quick Actions & Activity) -->
+<div class="lg:col-span-3 flex flex-col gap-6">
+<!-- Quick Actions -->
+<div class="bg-card-dark border border-border-dark rounded-xl p-5">
+<h3 class="text-white font-semibold text-lg mb-4">Quick Actions</h3>
+<div class="flex flex-col gap-3">
+<button class="flex items-center justify-center gap-2 w-full bg-primary hover:bg-orange-500 text-background-dark font-bold py-3 rounded-lg transition-colors shadow-lg shadow-orange-900/20">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                                        Add New Lead
+                                    </button>
+<div class="flex gap-3">
+<button class="flex-1 flex items-center justify-center gap-2 bg-[#493922] hover:bg-[#5a462b] text-white text-sm font-medium py-2.5 rounded-lg transition-colors border border-transparent hover:border-slate-600">
+<span class="material-symbols-outlined text-[18px]">upload_file</span>
+                                            Import
+                                        </button>
+<button class="flex-1 flex items-center justify-center gap-2 bg-[#493922] hover:bg-[#5a462b] text-white text-sm font-medium py-2.5 rounded-lg transition-colors border border-transparent hover:border-slate-600">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                                            Export
+                                        </button>
+</div>
+</div>
+</div>
+<!-- Recent Activity Feed -->
+<div class="bg-card-dark border border-border-dark rounded-xl flex-1 flex flex-col overflow-hidden min-h-[400px]">
+<div class="p-5 border-b border-border-dark flex justify-between items-center">
+<h3 class="text-white font-semibold text-lg">Recent Activity</h3>
+<button class="text-xs text-primary font-medium hover:underline">View All</button>
+</div>
+<div class="flex-1 overflow-y-auto p-2 scrollbar-hide">
+<ul class="flex flex-col">
+<!-- Item 1 -->
+<li class="flex gap-3 p-3 hover:bg-white/5 rounded-lg transition-colors cursor-pointer group">
+<div class="mt-1 h-8 w-8 rounded-full bg-blue-500/20 text-blue-500 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<p class="text-sm text-slate-200"><span class="font-semibold text-white">Lead #4092</span> viewed pricing page</p>
+<p class="text-xs text-slate-500">2 minutes ago</p>
+</div>
+</li>
+<!-- Item 2 -->
+<li class="flex gap-3 p-3 hover:bg-white/5 rounded-lg transition-colors cursor-pointer group">
+<div class="mt-1 h-8 w-8 rounded-full bg-emerald-500/20 text-emerald-500 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[16px]">calendar_month</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<p class="text-sm text-slate-200">Meeting booked with <span class="font-semibold text-white">Sarah Jenkins</span></p>
+<p class="text-xs text-slate-500">15 minutes ago</p>
+</div>
+</li>
+<!-- Item 3 -->
+<li class="flex gap-3 p-3 hover:bg-white/5 rounded-lg transition-colors cursor-pointer group">
+<div class="mt-1 h-8 w-8 rounded-full bg-primary/20 text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[16px]">mail</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<p class="text-sm text-slate-200">New inquiry from <span class="font-semibold text-white">Acme Corp</span></p>
+<p class="text-xs text-slate-500">1 hour ago</p>
+</div>
+</li>
+<!-- Item 4 -->
+<li class="flex gap-3 p-3 hover:bg-white/5 rounded-lg transition-colors cursor-pointer group">
+<div class="mt-1 h-8 w-8 rounded-full bg-purple-500/20 text-purple-500 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[16px]">task_alt</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<p class="text-sm text-slate-200">Task completed: <span class="font-semibold text-white">Q3 Report</span></p>
+<p class="text-xs text-slate-500">3 hours ago</p>
+</div>
+</li>
+<!-- Item 5 -->
+<li class="flex gap-3 p-3 hover:bg-white/5 rounded-lg transition-colors cursor-pointer group">
+<div class="mt-1 h-8 w-8 rounded-full bg-red-500/20 text-red-500 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[16px]">call_missed</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<p class="text-sm text-slate-200">Missed call from <span class="font-semibold text-white">TechFlow Inc.</span></p>
+<p class="text-xs text-slate-500">5 hours ago</p>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>
